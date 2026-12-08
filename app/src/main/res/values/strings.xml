@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PKTSHOPPING</string>
+    <string name="brand_full_name">PKTSHOPPING – Masala &amp; Oil</string>
+    <string name="brand_subtitle">Masala &amp; Oil</string>
+    <string name="splash_tagline">Pure Traditional Masalas &amp; Wood-Pressed Oils</string>
+    <string name="splash_location">Keelapalaiyam, Pattukkottai, Tamil Nadu</string>
+    <string name="splash_loading">Preparing fresh store…</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_welcome_title">Welcome to PKTSHOPPING</string>
+    <string name="auth_welcome_body">Shop pure homemade masalas, Mara Chekku wood-pressed oils, pickles, and groceries from Keelapalaiyam, Pattukkottai.</string>
+    <string name="auth_signin_google">Sign in with Google</string>
+    <string name="auth_signing_in">Signing in…</string>
+    <string name="auth_admin_note">Store owners sign in with their authorized Google account to access the Admin Panel.</string>
+    <string name="auth_sign_out">Sign Out</string>
+    <string name="auth_switch_account">Switch Google Account</string>
+
+    <!-- Main Navigation -->
+    <string name="nav_shop">Shop</string>
+    <string name="nav_cart">Cart</string>
+    <string name="nav_website">Website</string>
+    <string name="nav_contact">Contact</string>
+    <string name="nav_admin">Admin</string>
+    <string name="nav_back">Back</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_whatsapp">WhatsApp</string>
+
+    <!-- Actions & Accessibility -->
+    <string name="action_reload">Reload store</string>
+    <string name="action_switch_language">Switch language</string>
+    <string name="cd_brand_logo">PKTSHOPPING Masala and Oil logo</string>
+    <string name="cd_store_banner">Authentic South Indian spices and wood-pressed oils</string>
+    <string name="cd_offline_illustration">No internet connection illustration</string>
+    <string name="cd_product_photo">Product photograph</string>
+
+    <!-- Customer Shop -->
+    <string name="shop_search_hint">Search masala, oil, pickles…</string>
+    <string name="shop_all_categories">All</string>
+    <string name="shop_home_delivery_badge">Home Delivery Available • Pattukkottai</string>
+    <string name="shop_free_delivery_hint">Free delivery above %1$s</string>
+    <string name="shop_from_price">From %1$s</string>
+    <string name="shop_out_of_stock">Out of Stock</string>
+    <string name="shop_in_stock">In Stock (%1$d)</string>
+    <string name="shop_empty_title">Store Catalog Coming Soon</string>
+    <string name="shop_empty_customer_body">Products are being added right now. Meanwhile you can browse laketomart.com or order directly on WhatsApp.</string>
+    <string name="shop_empty_admin_body">Tap below to add your first products or load the editable Masala &amp; Oil starter catalog.</string>
+    <string name="shop_no_matches">No matching products found</string>
+    <string name="product_select_weight">Select Weight / Pack Size</string>
+    <string name="product_select_quantity">Quantity</string>
+    <string name="product_add_to_cart">Add to Cart</string>
+    <string name="product_buy_now">Buy Now</string>
+    <string name="product_added_to_cart">Added to cart</string>
+
+    <!-- Cart & Checkout -->
+    <string name="cart_title">Shopping Cart</string>
+    <string name="cart_my_orders">My Orders</string>
+    <string name="cart_empty_title">Your Cart is Empty</string>
+    <string name="cart_empty_body">Explore fresh Pattukkottai masalas, cold-pressed oils, and homemade pickles to start shopping.</string>
+    <string name="cart_start_shopping">Start Shopping</string>
+    <string name="cart_subtotal">Subtotal</string>
+    <string name="cart_delivery_charge">Delivery Charge</string>
+    <string name="cart_delivery_free">FREE</string>
+    <string name="cart_total_amount">Total Amount</string>
+    <string name="checkout_section_title">Delivery Details</string>
+    <string name="checkout_name_label">Customer Name *</string>
+    <string name="checkout_phone_label">Phone / WhatsApp Number *</string>
+    <string name="checkout_address_label">Full Delivery Address *</string>
+    <string name="checkout_notes_label">Delivery Notes (Optional)</string>
+    <string name="checkout_place_order_whatsapp">Place Order on WhatsApp</string>
+    <string name="orders_empty_title">No Orders Yet</string>
+    <string name="orders_empty_body">Orders placed in PKTSHOPPING will appear here with live status updates.</string>
+
+    <!-- Admin Panel -->
+    <string name="admin_panel_title">PKTSHOPPING Admin Panel</string>
+    <string name="admin_tab_products">Products</string>
+    <string name="admin_tab_categories">Categories</string>
+    <string name="admin_tab_orders">Orders</string>
+    <string name="admin_tab_settings">Settings</string>
+    <string name="admin_add_product">Add Product</string>
+    <string name="admin_edit_product">Edit Product</string>
+    <string name="admin_add_category">Add Category</string>
+    <string name="admin_edit_category">Edit Category</string>
+    <string name="admin_load_starter">Load Starter Catalog</string>
+    <string name="admin_name_en">Product Name (English) *</string>
+    <string name="admin_name_ta">Product Name (Tamil) *</string>
+    <string name="admin_desc_en">Description (English)</string>
+    <string name="admin_desc_ta">Description (Tamil)</string>
+    <string name="admin_cat_name_en">Category Name (English) *</string>
+    <string name="admin_cat_name_ta">Category Name (Tamil) *</string>
+    <string name="admin_sort_order">Sort Order</string>
+    <string name="admin_select_category">Category *</string>
+    <string name="admin_pick_photo">Pick Photo</string>
+    <string name="admin_photo_url">Or Paste Photo URL (https://…)</string>
+    <string name="admin_product_enabled">Visible in Store</string>
+    <string name="admin_product_featured">Featured on Home</string>
+    <string name="admin_weights_title">Weights, Prices &amp; Stock *</string>
+    <string name="admin_custom_weight_hint">Custom (e.g. 750g, 1L)</string>
+    <string name="admin_add_custom_weight">Add</string>
+    <string name="admin_price_label">Price (₹)</string>
+    <string name="admin_stock_label">Stock</string>
+    <string name="admin_save">Save</string>
+    <string name="admin_cancel">Cancel</string>
+    <string name="admin_delete">Delete</string>
+    <string name="admin_delivery_title">Delivery &amp; Store Settings</string>
+    <string name="admin_delivery_fee_label">Delivery Charge (₹)</string>
+    <string name="admin_free_above_label">Free Delivery Above (₹, 0 = none)</string>
+    <string name="admin_home_delivery_toggle">Home Delivery Available</string>
+    <string name="admin_service_area_en">Service Area (English)</string>
+    <string name="admin_service_area_ta">Service Area (Tamil)</string>
+    <string name="admin_address_en">Business Address (English)</string>
+    <string name="admin_address_ta">Business Address (Tamil)</string>
+    <string name="admin_whatsapp_label">WhatsApp Order Number</string>
+    <string name="admin_save_settings">Save Delivery Settings</string>
+    <string name="admin_backup_title">Free Data Backup &amp; Export</string>
+    <string name="admin_backup_body">Export your complete PKTSHOPPING catalog, weight prices, settings, and orders as a JSON file to keep a free backup or restore anytime.</string>
+    <string name="admin_export_file">Save Backup File (.json)</string>
+    <string name="admin_share_backup">Share Backup</string>
+    <string name="admin_import_backup">Restore from Backup (.json)</string>
+    <string name="admin_access_denied_title">Admin Access Only</string>
+    <string name="admin_access_denied_body">Please sign in with the authorized store owner Google account to manage products, prices, and orders.</string>
+
+    <!-- WebView / Errors / Contact -->
+    <string name="error_no_internet_title">No Internet Connection</string>
+    <string name="error_no_internet_body">Please check your mobile data or Wi-Fi connection to browse PKTSHOPPING products and place orders.</string>
+    <string name="error_page_load_title">Unable to Load Website</string>
+    <string name="error_page_load_body">We could not reach laketomart.com right now. Please try again or order directly on WhatsApp.</string>
+    <string name="banner_offline_status">You are offline. Reconnect to sync live store data.</string>
+    <string name="action_retry">Try Again</string>
+    <string name="action_order_whatsapp">Order on WhatsApp</string>
+    <string name="action_call_store">Call Store</string>
+    <string name="action_shop_online">Open Website Store</string>
+    <string name="contact_title">Contact Us</string>
+    <string name="contact_hero_badge">Pattukkottai Heritage Quality</string>
+    <string name="contact_intro">Order farm-fresh spices, homemade masalas, pickles, and pure Mara Chekku wood-pressed oils directly from Keelapalaiyam, Pattukkottai.</string>
+    <string name="contact_address_label">Business Address</string>
+    <string name="contact_address_value">Keelapalaiyam, Pattukkottai, Tamil Nadu, India</string>
+    <string name="contact_phone_label">WhatsApp &amp; Phone Number</string>
+    <string name="contact_phone_value">+91 91235 61239</string>
+    <string name="contact_website_label">Official Website</string>
+    <string name="contact_website_value">https://laketomart.com/</string>
+    <string name="contact_promise_title">Why Choose PKTSHOPPING</string>
+    <string name="contact_promise_pure">100% Pure &amp; Natural Ingredients</string>
+    <string name="contact_promise_oil">Traditional Wood-Pressed Oils</string>
+    <string name="contact_promise_spice">Freshly Ground Pattukkottai Masalas</string>
+    <string name="contact_promise_whatsapp">Quick WhatsApp &amp; App Ordering</string>
+    <string name="contact_language_label">App Language</string>
+    <string name="action_open_maps">Open in Maps</string>
+    <string name="action_copy_address">Copy Address</string>
+    <string name="whatsapp_prefill_message">Hello PKTSHOPPING! I would like to place an order for Masala &amp; Oil.</string>
+    <string name="msg_address_copied">Address copied to clipboard</string>
+    <string name="msg_action_unavailable">No app available to open this link</string>
+    <string name="msg_press_back_again">Press Back again to exit PKTSHOPPING</string>
+    <string name="footer_secure_note">PKTSHOPPING Cloud Store • Zero Ads • Free Open Tools</string>
+</resources>

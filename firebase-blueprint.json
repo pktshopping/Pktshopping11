@@ -1,0 +1,276 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized store administrator record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Admin email address"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Bilingual product category for PKTSHOPPING catalog (Masala, Oil, Pickles, Grocery).",
+      "type": "object",
+      "properties": {
+        "nameEn": {
+          "type": "string",
+          "description": "Category name in English"
+        },
+        "nameTa": {
+          "type": "string",
+          "description": "Category name in Tamil"
+        },
+        "sortOrder": {
+          "type": "integer",
+          "description": "Display sort order"
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether category is visible to customers"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["nameEn", "nameTa", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Bilingual store product with weight variants, per-weight pricing, and stock availability.",
+      "type": "object",
+      "properties": {
+        "categoryId": {
+          "type": "string",
+          "description": "Parent category document ID"
+        },
+        "nameEn": {
+          "type": "string",
+          "description": "Product name in English"
+        },
+        "nameTa": {
+          "type": "string",
+          "description": "Product name in Tamil"
+        },
+        "descriptionEn": {
+          "type": "string",
+          "description": "Product description in English"
+        },
+        "descriptionTa": {
+          "type": "string",
+          "description": "Product description in Tamil"
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Product photo HTTPS URL, bundled drawable key, or compressed JPEG data URI"
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether product is enabled and visible in the customer store"
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether product is highlighted on the home page"
+        },
+        "variants": {
+          "type": "array",
+          "description": "Bounded list (1-15) of weight variants with label, price, stock, and available flag"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "categoryId",
+        "nameEn",
+        "nameTa",
+        "descriptionEn",
+        "descriptionTa",
+        "imageUrl",
+        "active",
+        "featured",
+        "variants",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomerOrder": {
+      "title": "CustomerOrder",
+      "description": "Customer shopping order with itemized weight selections, pricing, and delivery details.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the customer who placed the order"
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Customer full name"
+        },
+        "customerPhone": {
+          "type": "string",
+          "description": "Customer phone or WhatsApp number"
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "description": "Delivery address"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional order notes"
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list (1-50) of ordered line items with product names, weight, quantity, and prices"
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Sum of item line totals in INR"
+        },
+        "deliveryCharge": {
+          "type": "number",
+          "description": "Applied delivery fee in INR"
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "Final payable amount in INR"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["NEW", "CONFIRMED", "PACKED", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED"],
+          "description": "Order fulfillment status"
+        },
+        "languageCode": {
+          "type": "string",
+          "enum": ["en", "ta"],
+          "description": "Language used when placing the order"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "userId",
+        "customerName",
+        "customerPhone",
+        "deliveryAddress",
+        "items",
+        "subtotal",
+        "deliveryCharge",
+        "totalAmount",
+        "status",
+        "languageCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Admin-managed delivery fee, service area, and business contact settings.",
+      "type": "object",
+      "properties": {
+        "deliveryCharge": {
+          "type": "number",
+          "description": "Standard delivery charge in INR"
+        },
+        "freeDeliveryAbove": {
+          "type": "number",
+          "description": "Order threshold for free home delivery in INR (0 disables free threshold)"
+        },
+        "homeDeliveryEnabled": {
+          "type": "boolean",
+          "description": "Whether home delivery is currently enabled"
+        },
+        "serviceAreaEn": {
+          "type": "string",
+          "description": "Delivery service area description in English"
+        },
+        "serviceAreaTa": {
+          "type": "string",
+          "description": "Delivery service area description in Tamil"
+        },
+        "businessAddressEn": {
+          "type": "string",
+          "description": "Business address in English"
+        },
+        "businessAddressTa": {
+          "type": "string",
+          "description": "Business address in Tamil"
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "description": "Official WhatsApp order phone number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "deliveryCharge",
+        "freeDeliveryAbove",
+        "homeDeliveryEnabled",
+        "serviceAreaEn",
+        "serviceAreaTa",
+        "businessAddressEn",
+        "businessAddressTa",
+        "whatsappNumber",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Additional authorized admin accounts managed out-of-band in Firebase Console."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Bilingual store categories (Masala, Oil, Pickles, Grocery)."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Bilingual store products with per-weight pricing and stock."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/CustomerOrder" },
+      "description": "Customer orders isolated per userId and viewable/manageable by store admin."
+    },
+    "/store_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Singleton delivery and store configuration document at /store_settings/delivery."
+    }
+  }
+}

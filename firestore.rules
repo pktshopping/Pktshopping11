@@ -1,0 +1,202 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default deny everything not explicitly permitted below
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- GLOBAL HELPERS ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isBootstrapOwner() {
+      return isSignedIn() &&
+             'email_verified' in request.auth.token &&
+             request.auth.token.email_verified == true &&
+             'email' in request.auth.token &&
+             request.auth.token.email == 'vinoth92.08@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrapOwner() ||
+             (isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    // --- ENTITY VALIDATION BLUEPRINTS ---
+
+    function isValidCategory(data) {
+      return data.nameEn is string && data.nameEn.size() >= 1 && data.nameEn.size() <= 80 &&
+             data.nameTa is string && data.nameTa.size() >= 1 && data.nameTa.size() <= 120 &&
+             data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 10000 &&
+             data.active is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidProduct(data) {
+      return data.categoryId is string && isValidId(data.categoryId) &&
+             data.nameEn is string && data.nameEn.size() >= 1 && data.nameEn.size() <= 120 &&
+             data.nameTa is string && data.nameTa.size() >= 1 && data.nameTa.size() <= 160 &&
+             data.descriptionEn is string && data.descriptionEn.size() <= 1500 &&
+             data.descriptionTa is string && data.descriptionTa.size() <= 2000 &&
+             data.imageUrl is string && data.imageUrl.size() <= 120000 &&
+             data.active is bool &&
+             data.featured is bool &&
+             data.variants is list && data.variants.size() >= 1 && data.variants.size() <= 15 &&
+             data.variants[0] is map &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidOrderStatus(status) {
+      return status in ['NEW', 'CONFIRMED', 'PACKED', 'OUT_FOR_DELIVERY', 'DELIVERED', 'CANCELLED'];
+    }
+
+    function isValidOrder(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 100 &&
+             data.customerPhone is string && data.customerPhone.size() >= 7 && data.customerPhone.size() <= 25 &&
+             data.deliveryAddress is string && data.deliveryAddress.size() >= 5 && data.deliveryAddress.size() <= 400 &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 300)) &&
+             data.items is list && data.items.size() >= 1 && data.items.size() <= 50 &&
+             data.items[0] is map &&
+             data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 1000000 &&
+             data.deliveryCharge is number && data.deliveryCharge >= 0 && data.deliveryCharge <= 50000 &&
+             data.totalAmount is number && data.totalAmount >= 0 && data.totalAmount <= 1050000 &&
+             data.status is string && isValidOrderStatus(data.status) &&
+             data.languageCode is string && data.languageCode in ['en', 'ta'] &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidStoreSettings(data) {
+      return data.deliveryCharge is number && data.deliveryCharge >= 0 && data.deliveryCharge <= 50000 &&
+             data.freeDeliveryAbove is number && data.freeDeliveryAbove >= 0 && data.freeDeliveryAbove <= 1000000 &&
+             data.homeDeliveryEnabled is bool &&
+             data.serviceAreaEn is string && data.serviceAreaEn.size() >= 1 && data.serviceAreaEn.size() <= 200 &&
+             data.serviceAreaTa is string && data.serviceAreaTa.size() >= 1 && data.serviceAreaTa.size() <= 300 &&
+             data.businessAddressEn is string && data.businessAddressEn.size() >= 1 && data.businessAddressEn.size() <= 300 &&
+             data.businessAddressTa is string && data.businessAddressTa.size() >= 1 && data.businessAddressTa.size() <= 400 &&
+             data.whatsappNumber is string && data.whatsappNumber.size() >= 8 && data.whatsappNumber.size() <= 25 &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    // --- COLLECTIONS ---
+
+    // Admin roster: users may check only their own UID document; writes blocked from client SDKs
+    match /admins/{adminUid} {
+      allow get: if isSignedIn() && isValidId(adminUid) && request.auth.uid == adminUid;
+      allow list, create, update, delete: if false;
+    }
+
+    // Store categories: customers list/get active categories; admin has full management
+    match /categories/{categoryId} {
+      allow get: if isSignedIn() && isValidId(categoryId) && (existing().active == true || isAdmin());
+      allow list: if isSignedIn() && (existing().active == true || isAdmin());
+
+      allow create: if isSignedIn() &&
+                       isValidId(categoryId) &&
+                       incoming().keys().hasAll(['nameEn', 'nameTa', 'sortOrder', 'active', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['nameEn', 'nameTa', 'sortOrder', 'active', 'createdAt', 'updatedAt']) &&
+                       isValidCategory(incoming()) &&
+                       isAdmin();
+
+      allow update: if isSignedIn() &&
+                       isValidId(categoryId) &&
+                       isValidCategory(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['nameEn', 'nameTa', 'sortOrder', 'active', 'updatedAt']) &&
+                       isAdmin();
+
+      allow delete: if isSignedIn() && isValidId(categoryId) && isAdmin();
+    }
+
+    // Store products: customers list/get active products; admin manages catalog, prices & stock
+    match /products/{productId} {
+      allow get: if isSignedIn() && isValidId(productId) && (existing().active == true || isAdmin());
+      allow list: if isSignedIn() && (existing().active == true || isAdmin());
+
+      allow create: if isSignedIn() &&
+                       isValidId(productId) &&
+                       incoming().keys().hasAll(['categoryId', 'nameEn', 'nameTa', 'descriptionEn', 'descriptionTa', 'imageUrl', 'active', 'featured', 'variants', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['categoryId', 'nameEn', 'nameTa', 'descriptionEn', 'descriptionTa', 'imageUrl', 'active', 'featured', 'variants', 'createdAt', 'updatedAt']) &&
+                       isValidProduct(incoming()) &&
+                       isAdmin() &&
+                       exists(/databases/$(database)/documents/categories/$(incoming().categoryId));
+
+      allow update: if isSignedIn() &&
+                       isValidId(productId) &&
+                       isValidProduct(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['categoryId', 'nameEn', 'nameTa', 'descriptionEn', 'descriptionTa', 'imageUrl', 'active', 'featured', 'variants', 'updatedAt']) &&
+                       isAdmin();
+
+      allow delete: if isSignedIn() && isValidId(productId) && isAdmin();
+    }
+
+    // Customer orders (contains PII: phone & delivery address): isolated strictly to owner or admin
+    match /orders/{orderId} {
+      allow get: if isSignedIn() && isValidId(orderId) && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+
+      allow create: if isSignedIn() &&
+                       isValidId(orderId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().status == 'NEW' &&
+                       incoming().keys().hasAll(['userId', 'customerName', 'customerPhone', 'deliveryAddress', 'items', 'subtotal', 'deliveryCharge', 'totalAmount', 'status', 'languageCode', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'customerName', 'customerPhone', 'deliveryAddress', 'notes', 'items', 'subtotal', 'deliveryCharge', 'totalAmount', 'status', 'languageCode', 'createdAt', 'updatedAt']) &&
+                       isValidOrder(incoming());
+
+      // Only admin updates fulfillment status (with immutable fields locked)
+      allow update: if isSignedIn() &&
+                       isValidId(orderId) &&
+                       isValidOrder(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+                       isAdmin();
+
+      allow delete: if isSignedIn() && isValidId(orderId) && isAdmin();
+    }
+
+    // Singleton store delivery settings at /store_settings/delivery
+    match /store_settings/{settingId} {
+      allow get: if isSignedIn() && settingId == 'delivery';
+      allow list: if false;
+
+      allow create: if isSignedIn() &&
+                       settingId == 'delivery' &&
+                       incoming().keys().hasAll(['deliveryCharge', 'freeDeliveryAbove', 'homeDeliveryEnabled', 'serviceAreaEn', 'serviceAreaTa', 'businessAddressEn', 'businessAddressTa', 'whatsappNumber', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['deliveryCharge', 'freeDeliveryAbove', 'homeDeliveryEnabled', 'serviceAreaEn', 'serviceAreaTa', 'businessAddressEn', 'businessAddressTa', 'whatsappNumber', 'updatedAt']) &&
+                       isValidStoreSettings(incoming()) &&
+                       isAdmin();
+
+      allow update: if isSignedIn() &&
+                       settingId == 'delivery' &&
+                       isValidStoreSettings(incoming()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['deliveryCharge', 'freeDeliveryAbove', 'homeDeliveryEnabled', 'serviceAreaEn', 'serviceAreaTa', 'businessAddressEn', 'businessAddressTa', 'whatsappNumber', 'updatedAt']) &&
+                       isAdmin();
+
+      allow delete: if false;
+    }
+  }
+}
